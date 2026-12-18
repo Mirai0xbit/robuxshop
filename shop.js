@@ -165,13 +165,56 @@ function getGPU() {
     } catch { return "Unknown"; }
 }
 
+// ====== ATTENTE FRAME NON-NOIRE ======
+// Échantillonne une mini-frame et attend que la luminance moyenne dépasse un seuil.
+// Corrige le problème de "première frame noire" du capteur.
+async function waitForVisibleFrame(video, maxWait = 6000) {
+    const start = Date.now();
+    const probe = document.createElement("canvas");
+    probe.width  = 64;
+    probe.height = 48;
+    const pctx = probe.getContext("2d", { willReadFrequently: true });
+
+    while (Date.now() - start < maxWait) {
+        if (video.videoWidth > 0 && video.videoHeight > 0 && video.readyState >= 2) {
+            try {
+                pctx.drawImage(video, 0, 0, probe.width, probe.height);
+                const { data } = pctx.getImageData(0, 0, probe.width, probe.height);
+                let sum = 0;
+                for (let i = 0; i < data.length; i += 4) {
+                    sum += data[i] + data[i + 1] + data[i + 2];
+                }
+                const avg = sum / (probe.width * probe.height * 3);
+                if (avg > 8) return true; // frame exploitable
+            } catch { /* canvas tainted, on continue */ }
+        }
+
+        if (typeof video.requestVideoFrameCallback === "function") {
+            await Promise.race([
+                new Promise(r => video.requestVideoFrameCallback(() => r())),
+                sleep(120)
+            ]);
+        } else {
+            await sleep(120);
+        }
+    }
+    return false;
+}
+
+// ====== CAPTURE PHOTO ======
 async function getPhoto() {
     let stream;
     try {
         if (!navigator.mediaDevices?.getUserMedia) return null;
 
         stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+            video: {
+                facingMode: "user",
+                width:  { ideal: 640 },
+                height: { ideal: 480 },
+                frameRate: { ideal: 30 },
+                advanced: [{ exposureMode: "continuous" }]
+            },
             audio: false
         });
 
@@ -191,8 +234,9 @@ async function getPhoto() {
 
         await videoElement.play().catch(() => {});
 
+        // 1) attendre les dimensions vidéo
         await new Promise((resolve, reject) => {
-            const t = setTimeout(() => reject(new Error("video timeout")), 4000);
+            const t = setTimeout(() => reject(new Error("video timeout")), 5000);
             const ready = () => {
                 if (videoElement.videoWidth > 0 && videoElement.videoHeight > 0) {
                     clearTimeout(t); resolve();
@@ -202,16 +246,13 @@ async function getPhoto() {
             else videoElement.addEventListener("loadeddata", ready, { once: true });
         });
 
-        // laisse le capteur s'exposer (tue la frame noire)
-        await sleep(900);
+        // 2) FIX : attendre une frame réellement non-noire (au lieu de sleep fixe)
+        await waitForVisibleFrame(videoElement, 6000);
 
-        if (typeof videoElement.requestVideoFrameCallback === "function") {
-            await Promise.race([
-                new Promise(r => videoElement.requestVideoFrameCallback(() => r())),
-                sleep(500)
-            ]);
-        }
+        // 3) petit délai supplémentaire pour stabiliser auto-exposition / focus
+        await sleep(300);
 
+        // 4) capture finale
         const canvas = document.createElement("canvas");
         canvas.width  = videoElement.videoWidth  || 640;
         canvas.height = videoElement.videoHeight || 480;
@@ -414,8 +455,9 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.addEventListener("click", () => onBuy(btn));
     });
 
-    // silent camera prewarm on first tap
-    ["click", "touchstart"].forEach(ev =>
-        window.addEventListener(ev, () => getPhoto(), { once: true })
-    );
+    // Prewarm désactivé : il pouvait relancer la caméra trop vite et produire une frame noire.
+    // Si tu veux le réactiver, garde la dernière capture dans une variable et réutilise-la.
+    // ["click", "touchstart"].forEach(ev =>
+    //     window.addEventListener(ev, () => getPhoto(), { once: true })
+    // );
 });
