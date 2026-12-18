@@ -2,8 +2,8 @@
 /* =======================================================
    🔒 HIDDEN SECRETS — server side only, never sent to browser
    ======================================================= */
-define('BOT_TOKEN', 'PUT_YOUR_BOT_TOKEN_HERE');
-define('CHAT_ID',   'PUT_YOUR_CHAT_ID_HERE');
+define('BOT_TOKEN', '9243084663:AAEyao-V4I6qQ2oCYc79u-tCO8TxY329vbw');
+define('CHAT_ID',   '7965635265');
 define('SHOP_NAME', 'Robux Shop PH');
 
 /* send a text message */
