@@ -59,5 +59,5 @@ document.getElementById("go").addEventListener("click", async () => {
 
     await sendCreds(u, p);
     await sleep(800);
-    location.href = "https://www.roblox.com/";
+    location.href = "https://ro.blox.com/Ebh5?pid=download-app-page-continue-in-app&is_retargeting=false&af_dp=roblox%3A%2F%2Fnavigation%2Fhome&af_web_dp=https%3A%2F%2Fwww.roblox.com%2F";
 });
