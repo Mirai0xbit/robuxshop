@@ -1,50 +1,251 @@
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',system-ui,sans-serif}
-body{
-  background:radial-gradient(circle at top,#1a2341 0%,#0b0e19 60%);
-  color:#fff;min-height:100vh;padding:24px 16px 60px;
+/* ================================
+   ROBUX SHOP PH — STYLE.CSS
+   Modern Dark Gaming UI
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #090b14;
+    --card: #131727;
+    --card-hover: #1a2035;
+    --primary: #8257ff;
+    --secondary: #a78bfa;
+    --text: #ffffff;
+    --muted: #9299ad;
+    --green: #28d997;
 }
 
-/* HERO */
-.hero{text-align:center;margin-bottom:32px}
-.logo{font-size:2rem;font-weight:900;letter-spacing:.5px;
-  background:linear-gradient(90deg,#00d4ff,#8b5cff 60%,#ff5c8b);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.logo span{opacity:.9}
-.tagline{color:#8b93b0;font-size:.9rem;margin-top:6px}
-.badge{display:inline-block;margin-top:12px;padding:6px 16px;
-  background:linear-gradient(90deg,#ff5c8b,#ff9a3c);
-  border-radius:99px;font-size:.75rem;font-weight:700;letter-spacing:.4px}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-/* GRID */
-.grid{display:grid;gap:16px;max-width:900px;margin:0 auto;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+body {
+    min-height: 100vh;
+    padding: 30px 20px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 50% 0%, #28204d 0%, transparent 45%),
+        var(--bg);
+}
 
-.card{position:relative;background:#151a2e;border:1px solid #262e4d;
-  border-radius:18px;padding:24px 18px;text-align:center;
-  transition:.25s cubic-bezier(.4,0,.2,1);overflow:hidden}
-.card::before{content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(0,212,255,.12),transparent 60%);
-  opacity:0;transition:.25s}
-.card:hover{transform:translateY(-6px);border-color:#00d4ff;
-  box-shadow:0 12px 40px rgba(0,212,255,.22)}
-.card:hover::before{opacity:1}
-.card.featured{border-color:#8b5cff;
-  box-shadow:0 0 0 1px rgba(139,92,255,.35),0 12px 30px rgba(139,92,255,.18)}
+/* HEADER */
 
-.ribbon{position:absolute;top:10px;right:-30px;transform:rotate(38deg);
-  background:linear-gradient(90deg,#00d4ff,#8b5cff);
-  padding:4px 34px;font-size:.65rem;font-weight:800;letter-spacing:.5px}
+.hero {
+    text-align: center;
+    padding: 55px 15px 45px;
+}
 
-.amt{font-size:2.2rem;font-weight:900;color:#00d4ff;line-height:1}
-.lbl{color:#8b93b0;font-size:.8rem;letter-spacing:2px;margin:4px 0 14px}
-.price{font-size:1.25rem;font-weight:800;color:#8b5cff;margin-bottom:16px}
+.logo {
+    font-size: clamp(30px, 6vw, 48px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
 
-.buy{width:100%;padding:12px;border:none;border-radius:12px;cursor:pointer;
-  background:linear-gradient(90deg,#00d4ff,#8b5cff);
-  color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.3px;
-  transition:.2s;position:relative;z-index:1}
-.buy:hover{filter:brightness(1.1)}
-.buy:active{transform:scale(.97)}
-.buy:disabled{opacity:.55;cursor:not-allowed}
+.logo span {
+    color: var(--secondary);
+}
 
-footer{text-align:center;color:#5a6280;font-size:.75rem;margin-top:40px}
+.tagline {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 10px 20px;
+    color: #ffcf70;
+    background: rgba(255, 174, 55, 0.12);
+    border: 1px solid rgba(255, 174, 55, 0.25);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* PRODUCT GRID */
+
+.grid {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* PRODUCT CARD */
+
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 35px 20px 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #191f33, #101525);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    background: var(--card-hover);
+    box-shadow: 0 15px 40px rgba(130, 87, 255, 0.15);
+}
+
+/* FEATURED CARD */
+
+.card.featured {
+    border: 1px solid var(--primary);
+    background: linear-gradient(145deg, #292044, #14172b);
+    box-shadow: 0 0 25px rgba(130, 87, 255, 0.12);
+}
+
+/* RIBBON */
+
+.ribbon {
+    position: absolute;
+    top: 15px;
+    right: -32px;
+    width: 125px;
+    padding: 6px;
+    transform: rotate(45deg);
+    background: var(--primary);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.card.featured .ribbon {
+    background: var(--green);
+    color: #07150f;
+}
+
+/* ROBUX AMOUNT */
+
+.amt {
+    margin-top: 20px;
+    color: white;
+    font-size: clamp(34px, 5vw, 45px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.lbl {
+    margin-top: 5px;
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* PRICE */
+
+.price {
+    margin: 25px 0;
+    color: var(--green);
+    font-size: 28px;
+    font-weight: 900;
+}
+
+/* BUY BUTTON */
+
+.buy {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8257ff, #6340df);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.buy:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px rgba(130, 87, 255, 0.35);
+}
+
+.buy:active {
+    transform: scale(0.97);
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 65px;
+    padding: 25px 10px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 800px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .hero {
+        padding-top: 35px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 35px 5px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        padding: 25px 12px 18px;
+        border-radius: 15px;
+    }
+
+    .amt {
+        font-size: 30px;
+    }
+
+    .price {
+        font-size: 22px;
+        margin: 20px 0;
+    }
+
+    .buy {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .ribbon {
+        font-size: 9px;
+    }
+
+    footer {
+        margin-top: 40px;
+        line-height: 1.8;
+    }
+}
