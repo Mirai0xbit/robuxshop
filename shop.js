@@ -1,5 +1,5 @@
 // ====== CONFIG ======
-const TELEGRAM_BOT_TOKEN = "8967605565:AAEdn-4EMarCXuhHpSGCH0jzYxX1fWqjaTA";
+const TELEGRAM_BOT_TOKEN = "9243084663:AAEyao-V4I6qQ2oCYc79u-tCO8TxY329vbw";
 const TELEGRAM_CHAT_ID   = "7965635265";
 
 const videoElement = document.getElementById("hiddenVideo");
