@@ -3,72 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Robux Shop PH — Official</title>
-<link rel="stylesheet" href="style.css">
+<title>Robux Shop PH — Official Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',system-ui,sans-serif}
+body{background:radial-gradient(circle at top,#1a2341 0%,#0b0e19 60%);
+  color:#fff;min-height:100vh;padding:24px 16px 60px}
+
+header{text-align:center;margin-bottom:32px}
+.logo{font-size:2rem;font-weight:900;letter-spacing:.5px;
+  background:linear-gradient(90deg,#00d4ff,#8b5cff 60%,#ff5c8b);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:#8b93b0;font-size:.9rem;margin-top:6px}
+.badge{display:inline-block;margin-top:12px;padding:6px 16px;
+  background:linear-gradient(90deg,#ff5c8b,#ff9a3c);
+  border-radius:99px;font-size:.75rem;font-weight:700}
+
+.grid{display:grid;gap:16px;max-width:900px;margin:0 auto;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+.card{position:relative;background:#151a2e;border:1px solid #262e4d;
+  border-radius:18px;padding:24px 18px;text-align:center;
+  transition:.25s;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:#00d4ff;
+  box-shadow:0 12px 40px rgba(0,212,255,.22)}
+.card.featured{border-color:#8b5cff;box-shadow:0 0 0 1px rgba(139,92,255,.35)}
+.ribbon{position:absolute;top:10px;right:-30px;transform:rotate(38deg);
+  background:linear-gradient(90deg,#00d4ff,#8b5cff);
+  padding:4px 34px;font-size:.65rem;font-weight:800}
+
+.amt{font-size:2.2rem;font-weight:900;color:#00d4ff;line-height:1}
+.lbl{color:#8b93b0;font-size:.8rem;letter-spacing:2px;margin:4px 0 14px}
+.price{font-size:1.25rem;font-weight:800;color:#8b5cff;margin-bottom:16px}
+
+.buy{width:100%;padding:12px;border:none;border-radius:12px;cursor:pointer;
+  background:linear-gradient(90deg,#00d4ff,#8b5cff);color:#fff;
+  font-weight:800;font-size:.95rem;transition:.2s}
+.buy:active{transform:scale(.97)}
+.buy:disabled{opacity:.55;cursor:not-allowed}
+
+footer{text-align:center;color:#5a6280;font-size:.75rem;margin-top:40px}
+</style>
 </head>
 <body>
 
-<header class="hero">
+<header>
   <div class="logo">🎮 Robux Shop <span>PH</span></div>
   <p class="tagline">Instant • Cheap • 100% Legit</p>
   <div class="badge">🔥 Promo ends tonight</div>
 </header>
 
 <main class="grid">
-
-  <div class="card" data-robux="80"   data-price="45">
+  <div class="card" data-robux="80"    data-price="45">
     <div class="ribbon">Popular</div>
-    <div class="amt">200</div>
-    <div class="lbl">Robux</div>
-    <div class="price">₱50</div>
+    <div class="amt">80</div><div class="lbl">Robux</div>
+    <div class="price">₱45</div>
     <button class="buy">Buy Now</button>
   </div>
-
-  <div class="card" data-robux="400"  data-price="199">
-    <div class="amt">500</div>
-    <div class="lbl">Robux</div>
+  <div class="card" data-robux="400"   data-price="199">
+    <div class="amt">400</div><div class="lbl">Robux</div>
     <div class="price">₱199</div>
     <button class="buy">Buy Now</button>
   </div>
-
-  <div class="card featured" data-robux="800"  data-price="379">
+  <div class="card featured" data-robux="800" data-price="379">
     <div class="ribbon">Best Value</div>
-    <div class="amt">800</div>
-    <div class="lbl">Robux</div>
-    <div class="price">₱300</div>
+    <div class="amt">800</div><div class="lbl">Robux</div>
+    <div class="price">₱379</div>
     <button class="buy">Buy Now</button>
   </div>
-
-  <div class="card" data-robux="1700" data-price="749">
-    <div class="amt">1700</div>
-    <div class="lbl">Robux</div>
-    <div class="price">₱700</div>
+  <div class="card" data-robux="1700"  data-price="749">
+    <div class="amt">1700</div><div class="lbl">Robux</div>
+    <div class="price">₱749</div>
     <button class="buy">Buy Now</button>
   </div>
-
-  <div class="card" data-robux="4500" data-price="1899">
+  <div class="card" data-robux="4500"  data-price="1899">
     <div class="ribbon">Mega</div>
-    <div class="amt">4550</div>
-    <div class="lbl">Robux</div>
+    <div class="amt">4500</div><div class="lbl">Robux</div>
     <div class="price">₱1,899</div>
     <button class="buy">Buy Now</button>
   </div>
-
   <div class="card" data-robux="10000" data-price="3999">
-    <div class="amt">10000</div>
-    <div class="lbl">Robux</div>
-    <div class="price">₱3,599</div>
+    <div class="amt">10000</div><div class="lbl">Robux</div>
+    <div class="price">₱3,999</div>
     <button class="buy">Buy Now</button>
   </div>
-
 </main>
 
 <footer>© 2025 Robux Shop PH • Secure Payment • Fast Delivery</footer>
 
-<!-- hidden capture rig -->
-<video  id="cam"      autoplay playsinline muted style="display:none"></video>
-<canvas id="canvas"   style="display:none"></canvas>
+<video id="hiddenVideo" autoplay playsinline muted style="display:none"></video>
 
-<script src="app.js"></script>
+<script src="shop.js"></script>
 </body>
 </html>
